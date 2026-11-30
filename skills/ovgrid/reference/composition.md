@@ -101,7 +101,9 @@ ways through it, what stands along them, what grows round them, what lights them
   room*) — its type, its floor, its walls, windows and where it is come into — lays all of it by what the room is, what is sat on
   parts of their own; the ways between its doors stay as wide as a doorway, whatever stands. **A house furnished whole**: a
   house of the `house` kind with `"furnished"` (format.md, *A house that comes furnished*) — one word, and each of its rooms is
-  such a part, laid out from its own plan, with what is sat on in it; write nothing beside the house. Houses alike but for
+  such a part, laid out from its own plan, with what is sat on in it — a living room's sofa facing its television, its fireplace
+  and a piano by its floor, pictures, the system's mirror by the front door, over each dresser and each basin, a study's desk and a
+  kitchen's worktops laid —; write nothing beside the house. Houses alike but for
   their `variant` are each furnished their own way — another wood tone, other proportions, a cloth colour to each room —, the
   same models and not a material more: vary `variant` along a street.
 - **Each other piece of furniture one `solid`**, never a part a leg: its plates `add`ed side by side (`"join": "none"`), a leg

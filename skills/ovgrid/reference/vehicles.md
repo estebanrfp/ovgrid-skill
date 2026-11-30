@@ -66,7 +66,9 @@ A vehicle is looked at up close: boxes and black cylinders read as a toy. What t
 
 Whoever may change a vehicle chooses its colours on its card's **Colours** tab — a row of swatches for each of them, a
 colour of one's own for a paint, and **Random**, one of the palettes whole, colours that go together —, each choice one
-step that everyone sees. Its **Finish** row is its paint's shine — Gloss, Satin or Matte, `"finish": "gloss"` in its
+step that everyone sees. A car's palettes are a car's; a bicycle's its own; ours' bus — `autobus`, rebuilt from the pack's
+«Bus» — has four liveries, its blue, a yellow, a red and a green, each its body and its roof one colour with its seats, its
+floor and its rims, and a city's line wears one of them, dealt by its seed. Its **Finish** row is its paint's shine — Gloss, Satin or Matte, `"finish": "gloss"` in its
 `looks` —, worn by the faces that wear its paint, its roof and its accent alone, never its glass, its rims or its lamps;
 said nothing, satin (gloss 0.25, metal 0.3, reflect 0.1); Gloss is its paint as it is made (gloss 0.9, metal 0.5, reflect
 0.3). Random leaves the finish as it is. Every vehicle's paint is drawn in its finish, a slot naming it or not: a livery's,
@@ -558,7 +560,7 @@ and its air is kept dry; in by a door in its sail over the water into a hall big
 and down by a lift: its platform beside the hall, down through each deck in a hole flush with its floor,
 parts of one group with a `lift` behaviour (format.md), a button a floor on its post and a `call` button
 at each stop, its decks numbered down from its top as a ship's are under its main deck (its hall 0, the upper deck 1, the
-lower 2): the lift kind's display over each call button and on its post, the deck's plate by it, its buttons one panel, numbered, its hall's at its top — dry from the first moment under the surface, no stairs needed. Its hull and its dome thin shells — a loft of sections each its outline
+lower 2): the lift kind's display over each call button and on its post, its buttons one panel, numbered, its hall's at its top — dry from the first moment under the surface, no stairs needed. Its hull and its dome thin shells — a loft of sections each its outline
 and, back the other way, that outline a few cm inside it, its two ends `corners` — seen and walked into
 from inside, at least three of a sculpt's steps thick (its box over 255: 12–14 cm across 10 m), and
 opaque decks and walls inside them; its tour a `route` whose points' z is its depth, `"water": "no"`
@@ -800,7 +802,22 @@ lights it, a bogie under each end —, 3 m across and 3.6 m high, `length` 10 to
 gangway at both, `tail` a cab at its back, `single` a cab at both — a train of two is a lead and a tail, of four two
 middles between them. `doors` is the side its platforms are on (`left`, its −x; `right`; `both`): its recipe stands two
 leaves to each doorway there, which slide aside while the train stands at a stop of its route and shut before it leaves
-(the `slide` behaviour, `"trigger": "stops"`), and benches, sat on; the other side's doors are drawn shut. One walks in
+(the `slide` behaviour, `"trigger": "stops"`), and benches, sat on; the other side's doors are drawn shut. It stands its
+fittings too — one part a car, walked through: a strip of its line's stops over each doorway that opens, the next lit, a display
+over each end's way through (NEXT STOP or THIS STOP and its name, where it lies from its line's middle; NOT IN SERVICE on no
+line), buttons by its doors, an extinguisher and an alarm at each end — which show its route's stops as it goes, by the world's
+clock (the `indicator` behaviour): write nothing of what they show. And its places for adverts, hung indoors: a poster either
+side of each end's way through, a car card in its cove over its windows, dealt as every place is. Its ceiling's luminaires glow
+by night, its inside lit by them (its car's `light` as `coachOf` gives it). `livery` dresses it as an operator dresses its
+trains — its outside, its inside and its seats drawn up together: `commuter` (white, a blue band), `regional` (red, grey
+doors), `metro` (silver, red doors), `intercity` (white, a burgundy band), `express` (graphite, an amber band), `heritage`
+(maroon and cream), `coastal` (yellow, blue doors) —, each its walls, its floor and its seats' moquette of the bank's; left out,
+its `paint` and `tone`. Give every coach of a train one livery, and dress each part with `coachDressing` of its own parameters
+(`coachOf({ …, livery })` does it for its car; its leaves and its benches come with it). A bus stands the coach kind's pieces alone where its own plan wants them — a next-stop display behind its
+driver and a strip of its stops over its door (both `"behaviour": { "type": "indicator" }`), stop buttons by its door, an
+extinguisher, car cards (the billboard kind's `card`, `indoor: 1`) leaning out of its ceiling over its windows: ours' bus does,
+and the vehicle kind's bus stands them itself. Nothing on a coach's roof nor a bus's: no air conditioning (the piece `air` is
+withdrawn, drawn as nothing — stand none). One walks in
 from the platform, along it and through its gangways into the next coach, and is carried as it goes. Give every coach of
 a train the first coach's `turn` and route, its `at` where it stands behind the first at rest (along a straight first
 stretch, a coach's length back along it), and each after it `"behind"`: how far back along its line it runs from the
@@ -822,7 +839,11 @@ ring's radius along its way there, and each place it calls at among its `calls`.
 its line and the outer corners of its ends swing out past it — 1.9 m from the line for coaches of 10 m round a ring of
 26 m, 2.2 m for those of 16 round 42, where on a straight its sides are 1.5 m from it —: keep what stands beside its track
 that far off, a platform on a straight five metres past a curve's end, and lay the track itself in straight lengths of 15°
-of the ring or less.
+of the ring or less. It is heard by itself as it goes, no sound to write, as any vehicle is: its wheels from the point of
+its length nearest, the faster the louder, silent standing — twice as loud as a bus, heard twice as far: some 90 m off at
+its fastest, nothing past 140 —; its drive as it sets off, its brakes as it slows into a stop; its doors' chime and beeps,
+at a stop they open at, from where they are. Its coaches are one train
+by their `"behind"` — each coach after the first that far behind it along one line, of the first's route alike.
 
 ```json
 { "name": "coach", "at": [0, 0, 0.27], "turn": [0, 0, 90],

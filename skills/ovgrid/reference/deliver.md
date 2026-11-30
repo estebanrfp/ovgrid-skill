@@ -70,6 +70,9 @@ for it, and it holds:
   own;
 - everything that stands in the parcel by its root (an object's centre, a clone's, a tree's foot), with
   an object's parts however far they reach, under their ids;
+- `"seeds"`: each seed standing there (*Seeds*, format.md) as its few numbers — never what it makes, which
+  every visitor makes again —; an object of what it made that its keeper changed by hand is written whole,
+  its every part, under its id, and stands over what the seed makes there;
 - `"chunks"`: its ground where it was shaped (terraformed), each chunk as the world keeps it — never
   write or change these by hand: they are the ground to the centimetre;
 - `"sky"`: the parcel's own sky, when it has one (time, clouds, rain — which falls as snow where the
@@ -81,7 +84,8 @@ one build's budget, but to what a newcomer is sent of the world at once (about 1
 the panel says). Its parcel's keeper then chooses:
 
 - **Load in its place**: the parcel becomes what the land holds, as it was saved: what it names is
-  changed where it stands, what it no longer holds is taken away, its ground and sky are put back.
+  changed where it stands, what it no longer holds is taken away — a change of yours over what one of its
+  seeds makes is taken back, and what the seed makes shows there again —, its ground and sky are put back.
 - **Load here**: the same, into the parcel where the camera looks — moved to that parcel's centre, under
   new ids, its whole ground laid there. A smaller parcel that it would not fit refuses it.
 

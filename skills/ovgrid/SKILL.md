@@ -8,12 +8,12 @@ description: Build whole environments in OVGrid, a planet shared peer to peer in
 OVGrid is a planet in the browser, shared peer to peer, where people build as they did in
 Second Life. What is built there is a **recipe**, never a mesh: objects of parts, each a prim shape
 or a *kind* (door, roof, stairs, rock…) with a few named parameters in metres and degrees, its faces
-dressed from a bank of 3,427 real-size materials, and what it does — its light, its particles
+dressed from a bank of 3,436 real-size materials, and what it does — its light, its particles
 (smoke, fire, steam…), its behaviour (a door that opens, sails that turn), its script; linked clones
 of objects; trees as a species and a seed; herds of animals as a species, a home and a seed; whole neighbourhoods, cities and castles as a seed — a generator's name and a few numbers. Every peer meshes the same thing from the same recipe.
 Besides, in format.md: regions of four or nine lands, their roads joined, a train round them; amusement parks, a big coaster,
 a ghost train; a casino of six games; fishing (19 species); Mossbright Gardens, a gardening game (10 crops); tables laid in
-one part (`tableware`, seven settings); two seasonal themes, Christmas and Halloween.
+one part (`tableware`, thirteen settings — a study's desk and a kitchen's worktop among them); two seasonal themes, Christmas and Halloween.
 You write that recipe as one JSON document, anchored at the coordinate the person gives you and
 fitted to a survey of the place; the person brings it into the world — pasted or dropped into the
 editor's *Builds as JSON*, or opened with `?import=` and its address — sees it as a ghost where
