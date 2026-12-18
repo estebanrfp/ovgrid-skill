@@ -123,7 +123,7 @@ example; catalog.json → `behaviours` every range).
 | Type | For | How |
 |---|---|---|
 | `door` | every door people use | the door kind shut, `{ "type": "door", "trigger": "both", "reach": 2.5, "stay": 8 }`: it opens as someone comes within 2.5 m or on a click, and shuts once they have gone; `"click"` for a door that waits to be knocked on |
-| `slide` | sliding doors, shutters, hatches, a shop's window | `{ "type": "slide", "x": -1.3, "trigger": "both", "reach": 2.5, "stay": 12 }`: along its own x as someone comes near or on a click, back by itself; a shutter on a click alone |
+| `slide` | sliding doors, shutters, hatches, a shop's window | `{ "type": "slide", "x": -1.3, "trigger": "both", "reach": 2.5, "stay": 12 }`: along its own x as someone comes near or on a click, back by itself; a shutter on a click alone. Near is measured from its box's middle: a great leaf's box reaches to where it should sense — a hangar's two leaves each from its portal's middle, opening together |
 | `spin` | windmill sails, a water wheel, a weathervane, a carousel, a sign | an object whose own z is the axle: sails `"turn": [90, 0, yaw]` (axle level), `{ "type": "spin", "speed": 12 }` °/s |
 | `bounce` | a ball, a toy, a sign that jumps | `{ "type": "bounce", "height": 0.6 }`: up along its own z and back as a ball falls, over and over; whoever stands on it goes with it |
 | `move` | an elevator, a lift bridge, a ferry, a moving platform | an object, `{ "type": "move", "z": 3.2, "speed": 1.5, "wait": 4 }` — its own axes, there and back |
@@ -153,7 +153,7 @@ end level with its floor, and a speed people can step on and off at (1–2 m/s, 
 { "name": "ferry", "at": [0, -30, -0.2], "behaviour": { "type": "move", "y": 60, "speed": 1.5, "wait": 8 }, "prims": [ … ] }
 ```
 
-Through several stops, a **`route`**: its `points` in its own frame (up to 64 — a train's, up to 256: a line through a region —, `[x, y, z]` m, from
+Through several stops, a **`route`**: its `points` in its own frame (up to 64 — a train's, up to 256: a line round a city —, `[x, y, z]` m, from
 where it is kept through each in turn), on a smooth curve, `"mode": "round"` and on again or
 `"back"` the way it came, `"stop"` seconds at each point — or, with `"at": "ends"`, only where it is
 kept (and, there and back, at its last point too): its port, its station — slowing into it and
@@ -197,6 +197,8 @@ WebAssembly): no page, no network, no storage, nothing but its API.
 | `award(who, points, reason, match, score)` | gives `who` (a click's `who`) points (XP), once per call: signed on its owner's peer alone, and counted only if its owner is OVGrid's master account or an issuer it certified — a bell rung, a race won. Its match (`startMatch`'s; none, the hour's) gives one player at most 50 XP, and a match begun within 5 min of the last gives nothing; `score` is shown as their best in the Profile |
 | `startMatch(name)` | a match's id, to give `award`: one round of the script's game |
 | `hasUnlock(id)` | whether the player of the peer running it has an unlock (a level's title, one bought with coins): what each peer shows its own player |
+| `calendar()` | the world's calendar where its prim stands, now: `{ weekday, weekdayName, weekend, week, weekOfSeason, season, seasonName, dayOfSeason, dayOfYear, year, hour, day }` — a week of 7 days from Monday (Saturday and Sunday its weekend), a season of 13 weeks (91 days: `spring`, `summer`, `autumn`, `winter`), a year of 52 weeks; a world day is 24 minutes, so a week turns in 2 h 48 min, a season in 36 h 24 min, a year in about 6 days. Each place's day begins at its own midnight; the same on every peer |
+| `holds(schedule)`, `untilHolds(schedule)` | whether a schedule holds where it stands now, and in how many seconds it next does (0 while it holds; `null`, not within a year). A schedule is a line or a list of lines, each its days and its hours, a later line over an earlier one on the days both name: `'Mon–Sat 9–20'`, `['daily 10-22', 'sun closed']`, `'Thursdays'`, `'weekends 12-1'` (past midnight: till one the next morning), `'day 15 of summer'`, `'sat-sun in summer 10-23'`. Shops keep theirs this way |
 | `print(…)` | a line in its owner's Script tab |
 | `random()`, `now()`, `self` | alike on every peer; the shared time (s); `{ id, owner }` |
 
@@ -217,6 +219,7 @@ alone.
 | A door that opens as someone comes near | no script: `"trigger": "near"` (or `"both"`) on its `door` or `slide` behaviour |
 | A light switch, for everyone | `on('click', () => keep({ light: { on: get().light?.on === false } }))` |
 | Lamps at dusk, each a moment apart | `on('night', () => set({ light: { on: true, range: 8 }, surface: { emissive: 0.9 } }))` and `on('day', () => set({ light: { on: false }, surface: { emissive: 0 } }))` — or simply `"light": { "on": "night" }`, no script |
+| A market on its day, a prize once a week | `on('click', ({ who }) => { if (holds('thu 8-14')) award(who, 50, 'market day', 'week-' + calendar().week); else print('The market opens in ' + Math.round(untilHolds('thu 8-14') / 60) + ' min') })` — a match named by the week gives a player its 50 XP once a week; clicked again, nothing |
 | Fog by night, lifting after dawn | on the fog's emitter: `on('night', () => set({ particles: { preset: 'fog' } }))` and `on('day', () => after(900, () => set({ particles: null })))` — `day` and `night` also come once at start, as it is |
 | A mill that turns faster with someone near | `on('near', ({ count }) => set({ behaviour: { type: 'spin', speed: count ? 30 : 8 } }), { radius: 8 })` and the same on `'away'` |
 

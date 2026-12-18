@@ -14,7 +14,8 @@ clashes, a village hidden behind its own trees.
   *Glass between pillars*).
 - Do materials read at their size (bricks the size of bricks, tiles of tiles) and go together?
 - Is there one thing to look at? Is the square open, the way through clear?
-- Inside: is there room for the camera; is the room lit; can the avatar walk in (doors open)?
+- Inside: is there room for the camera; is the room lit; can the avatar walk in (doors open)? Where glass closes its rooms,
+  its furniture shows only from before its windows, within 6 m, or from in it (budget.md, Insides): look from there.
 - At night: are the ways lit where people walk, warm, not flooded? Do lit rooms show through the
   windows? Does the smoke rise from the chimneys that burn?
 

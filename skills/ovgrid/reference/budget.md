@@ -20,7 +20,7 @@ refuses the build. Counted with every clone (a clone's parts draw again).
 | crowd | 8 | 16 | lights within 30 m of one another: past 8 each pixel takes the dearer, clustered path |
 | systems | 12 | 48 | particle systems: each a draw of its own; 128 in view at most, the nearest |
 | particles | 1,000 | 3,000 | in the air at once; the world draws 1,500 a frame for everything in view, thinning each alike past it |
-| moving | 30 | 120 | objects, clones and parts with a behaviour: 20 cost 0.02 ms of GPU and 0.05 ms of physics. The parts of one lift's `group` — its car, its buttons, its displays, the leaves of its doors — count as one: they go as one, and only when it is called |
+| moving | 30 | 120 | objects, clones and parts with a behaviour: 20 cost 0.02 ms of GPU and 0.05 ms of physics. The parts of one lift's `group` — its car, its buttons, its displays, the leaves of its doors — count as one: they go as one, and only when it is called; of an object that is itself a lift heading its group (a space elevator's car), with whatever of its group stands in other objects — its landings, the rings round its way |
 | scripts | 8 | 32 | the 32 nearest run; each has its own 16 MB and 5 ms an event |
 | trees | 400 | 2,000 | cheap on the GPU, but each a record to sign and send; forests are painted with the brush |
 
@@ -53,6 +53,7 @@ A place past its *most* takes nothing more: build lighter, or somewhere else.
 | Triangles | What the GPU draws: at the finest level near the camera, coarser with distance (a 1 m part steps down at about 8, 32 and 59 m; a 10 m part at 84, 318, 591 m) | Round shapes at the finest level are the dear ones: a sphere 528, a torus 1,152, a box 12–108 |
 | Distinct meshes | One per shape, kind recipe (and size, for kinds whose mesh depends on it) and level; a draw per mesh, level, face and pipeline. Textures add no draws | Reuse shapes and sizes: 26 parts of a cottage were 4 meshes |
 | An object far away | One simplified mesh for all its parts, shared by its clones, once it is small on screen | Group what is seen together into one object |
+| Insides | Of an object whose glass closes rooms — a house's, a building's, a hall's, its `window`s and glazed `door`s `lit` —, what furnishes its rooms (the `room` kind's, the furniture and tableware kinds' standing in a room's box, a storey's inside laid by nearness, a building's stair) is drawn for one object alone: the one the viewer stands before, within 6 m of its windows or inside it, dissolved in. Of every other, nothing of it, nor its shadow; from afar its far mesh is its shell. A house's furniture out of doors — its terraces' loungers, a table under its parasol — shows from within 25 m; a vehicle's inside — a coach's benches and fittings, ours' seats — from within 15 m | Furnish every room: an inside costs only where someone stands before it. Look at it from before its windows or from in it |
 | Clones | A transform each; the original's parts, meshes and far mesh shared | Clone what repeats unchanged |
 | See-through faces (glass, water, `opacity` < 1) | A pass of their own, sorted far to near, no hidden-surface removal: ~0.3 ms for a layer covering the screen | Small panes; no big translucent walls; no glass behind glass |
 | Cut-out materials (fences, grates) | Discard fragments, defeating the GPU's hidden-surface removal | Small things only |

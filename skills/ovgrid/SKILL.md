@@ -8,12 +8,14 @@ description: Build whole environments in OVGrid, a planet shared peer to peer in
 OVGrid is a planet in the browser, shared peer to peer, where people build as they did in
 Second Life. What is built there is a **recipe**, never a mesh: objects of parts, each a prim shape
 or a *kind* (door, roof, stairs, rock…) with a few named parameters in metres and degrees, its faces
-dressed from a bank of 3,436 real-size materials, and what it does — its light, its particles
+dressed from a bank of 3,450 real-size materials, and what it does — its light, its particles
 (smoke, fire, steam…), its behaviour (a door that opens, sails that turn), its script; linked clones
 of objects; trees as a species and a seed; herds of animals as a species, a home and a seed; whole neighbourhoods, cities and castles as a seed — a generator's name and a few numbers. Every peer meshes the same thing from the same recipe.
-Besides, in format.md: regions of four or nine lands, their roads joined, a train round them; amusement parks, a big coaster,
+Besides, in format.md: lands side by side, each a seed — a city, a residential district, a park — joined at their borders; amusement parks, a big coaster,
 a ghost train; a casino of six games; fishing (19 species); Mossbright Gardens, a gardening game (10 crops); tables laid in
-one part (`tableware`, thirteen settings — a study's desk and a kitchen's worktop among them); two seasonal themes, Christmas and Halloween.
+one part (`tableware`, thirteen settings — a study's desk and a kitchen's worktop among them); two seasonal themes, Christmas and Halloween;
+games played on their machines in bars and parks — a pinball, a jukebox, darts, an arcade of three games, table football, pool,
+ping-pong, a basketball hoop, chess and checkers —; wishing fountains; lifts up to a space elevator's 8,000 m/s, crewed, their trips on screens.
 You write that recipe as one JSON document, anchored at the coordinate the person gives you and
 fitted to a survey of the place; the person brings it into the world — pasted or dropped into the
 editor's *Builds as JSON*, or opened with `?import=` and its address — sees it as a ghost where
@@ -103,7 +105,8 @@ build it again (it uses ffmpeg, where it is installed, for its textures' colours
   unseen.
 - **Human scale, opened up for the camera.** The avatar is 1.8 m, 0.6 m wide, steps 0.3 m at
   most, and its camera follows 4 m behind: doors ≥ 1.0 × 2.2 m, rooms ≥ 4 m across, ceilings ≥
-  2.8 m, risers ≤ 0.2 m. Real sizes outside.
+  2.8 m, risers ≤ 0.2 m. Real sizes outside. A vehicle's cabin by the room its seated avatar takes
+  (vehicles.md, Room for the avatar): 1.52 m clear over a car's floor at least, a car ×1.2–1.4 a real one.
 - **Materials at their real size**, one or two a role across a build: name a bank id
   (`masonry/brick/red-brick`) from `catalog.json` and leave `scale` out.
 - **What repeats is cloned.** One object, then `clones` of it: a clone costs a transform.
@@ -131,7 +134,7 @@ sound, plain build; a page of detail gets that detail, within the budget.
 |---|---|
 | [reference/plan.md](reference/plan.md) | 1 — from a request to a plan; fitting it to the budget; saying what was simplified |
 | [reference/site.md](reference/site.md) | 2 — URLs and coordinates, the survey and its map, reading the ground, standing on it, terraces, ways, bridges, views, what is there |
-| [reference/format.md](reference/format.md) | 3 — the build file: anchor, prims, shapes, kinds, materials by use, surface, mirrors, media (videos, GIFs and stickers on a face), pages (HTML on a face), light, collisions, behaviours, objects, clones, trees, animals, seeds (what a generator makes, kept as its numbers), ids |
+| [reference/format.md](reference/format.md) | 3 — the build file: anchor, prims, shapes, kinds, materials by use, surface, mirrors, media (videos, GIFs and stickers on a face), pages (HTML on a face), live media (voice zones, screens, file drops, mirrors), light, collisions, behaviours, objects, clones, trees, animals, seeds (what a generator makes, kept as its numbers), ids |
 | [reference/sculpt.md](reference/sculpt.md) | 3 — curved and organic shapes as sculpted prims: lathes, boxes, lofts, sweeps, models; bends, twists, noise; examples |
 | [reference/recipes.md](reference/recipes.md) | 3 — carve, gather, clone: each form its recipe, with its JSON; what never to leave (overlaps, boxes round an opening, flickering faces, open joints) |
 | [reference/method.md](reference/method.md) | 4 — the frame, scale and proportions, walls with openings, a cottage as JSON |
